@@ -1434,6 +1434,6 @@ gh release create v2.14.0 --target "$(git rev-parse HEAD)" --title v2.14.0 --not
 
 Staging first onto `main`, then the demo, then the bands, per
 `bandregie-deploy-reihenfolge`. **Access to `<plesk-host>` was not available
-in the session that wrote this plan** — no SSH key for demo, Meine Band or
-Zweite Band. If that is still the case, stop after staging and say so plainly
-rather than reporting a rollout that did not happen.
+in the session that wrote this plan** — no SSH key for the demo or either
+band instance. If that is still the case, stop after staging and say so
+plainly rather than reporting a rollout that did not happen.
