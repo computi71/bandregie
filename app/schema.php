@@ -1552,7 +1552,7 @@ foreach ($defaults as $k => $v) {
 // Früher gab es nur ein Namensfeld. Der bisherige Inhalt wandert einmalig in den
 // Vornamen, damit niemand seinen Namen neu eintippen muss.
 if (setting('names_split') !== '1') {
-  // Am letzten Leerzeichen trennen: "Lisa Berg" -> Lisa + Berg, "Ben" -> Ben
+  // Am letzten Leerzeichen trennen: "Lisa Berg" -> Lisa + Berg, "Benny" -> Benny
   foreach (rows("SELECT id, name FROM users WHERE first_name = '' AND name != ''") as $u) {
     $pos = mb_strrpos(trim($u['name']), ' ');
     $first = $pos === false ? trim($u['name']) : mb_substr(trim($u['name']), 0, $pos);
