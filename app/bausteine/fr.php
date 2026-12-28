@@ -83,7 +83,7 @@ return [
 
   ['bkey' => 'fr_tva', 'gruppe' => 'gage',
    'label' => 'TVA',
-   'body' => "Les montants s'entendent hors taxes. La TVA au taux légal s'y ajoute et figure sur la facture."],
+   'body' => "Les montants s'entendent toutes taxes comprises. La TVA au taux légal y est incluse et figure sur la facture."],
 
   ['bkey' => 'fr_transport', 'gruppe' => 'gage',
    'label' => 'Transport',

@@ -120,7 +120,7 @@ $vbOffen = $darf && $entwurf && contract_blocks_aktiv();
   <label><?= e(t('contract_date')) ?><input type="date" name="contract_date" value="<?= e($contract['contract_date']) ?>"></label>
   <label><?= e(t('contract_fee')) ?>
     <input name="fee" value="<?= e(number_format((int) $contract['fee_cents'] / 100, 2, ',', '')) ?>">
-    <span class="muted small"><?= e(t('contract_fee_hint')) ?></span></label>
+    <span class="muted small"><?= e(t('contract_fee_hint')) ?> <?= e(t('contract_fee_gross')) ?></span></label>
   <label><?= e(t('contract_get_in')) ?><input name="get_in" value="<?= e($contract['get_in']) ?>" placeholder="16:00"></label>
   <label><?= e(t('contract_play_from')) ?><input name="play_from" value="<?= e($contract['play_from']) ?>" placeholder="20:00"></label>
   <label><?= e(t('contract_play_to')) ?><input name="play_to" value="<?= e($contract['play_to']) ?>" placeholder="23:00"></label>

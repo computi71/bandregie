@@ -402,7 +402,7 @@ $tables = [
     quote_id INT NULL,
     contract_no VARCHAR(60) NOT NULL DEFAULT '',
     contract_date DATE NOT NULL,
-    fee_cents INT NOT NULL DEFAULT 0,
+    fee_cents INT NOT NULL DEFAULT 0, -- Endbetrag, einschließlich Umsatzsteuer
     play_from VARCHAR(5) NOT NULL DEFAULT '',
     play_to VARCHAR(5) NOT NULL DEFAULT '',
     get_in VARCHAR(5) NOT NULL DEFAULT '',

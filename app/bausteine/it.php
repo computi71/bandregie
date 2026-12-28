@@ -73,7 +73,7 @@ return [
 
   ['bkey' => 'it_iva', 'gruppe' => 'gage',
    'label' => 'IVA',
-   'body' => "Gli importi si intendono al netto dell'IVA, che è aggiunta nella misura di legge e indicata in fattura."],
+   'body' => "Gli importi si intendono comprensivi di IVA, calcolata nella misura di legge e indicata in fattura."],
 
   ['bkey' => 'it_ritenuta', 'gruppe' => 'gage',
    'label' => 'Ritenuta d\'acconto',
