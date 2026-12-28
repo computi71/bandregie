@@ -20,6 +20,7 @@
 <?php if (perm_allows($user, 'rechnungen', 'write')): ?>
 <div class="card">
   <h2><?= e(t('inv_out_items')) ?></h2>
+  <?php if (!$invoice['small_business']): ?><p class="muted small"><?= e(t('inv_items_net')) ?></p><?php endif; ?>
   <form method="post" action="/intern/rechnungen/<?= (int) $invoice['id'] ?>/posten"><?= csrf_field() ?>
     <?php // Eine Leerzeile mehr, als es Posten gibt: So lässt sich einer
           // nachtragen, ohne vorher auf „hinzufügen" zu drücken. ?>

@@ -356,7 +356,8 @@ TXT,
     'time' => '21:00', 'time_meet' => '18:00', 'time_end' => '00:30',
     'venue_id' => $venue2, 'location' => '', 'notes' => 'Bring our own PA, backline is provided.',
     'is_public' => 1, 'setlist_id' => $slNext, 'status' => 'bestaetigt',
-    'fee' => '750 €', 'invoice_no' => '', 'public_title' => '', 'public_link' => '',
+    // Die Gage trägt demo_install_quote() ein, sobald das Angebot gerechnet ist.
+    'fee' => '', 'invoice_no' => '', 'public_title' => '', 'public_link' => '',
     'public_info' => 'Doors at 8 pm', 'support_act' => 'The Sample Openers',
   ]);
   demo_insert('events', [
@@ -774,6 +775,10 @@ function demo_install_quote(int $eventId, int $wer): void {
   quote_save_items($id, $angebot, [['label' => 'Sound engineer (guest)', 'amount_cents' => 18000]]);
   $zwischen = array_sum(array_map(fn($p) => (int) $p['amount_cents'], quote_items($id)));
   q('UPDATE quotes SET discount_cents = ? WHERE id = ?', [(int) round($zwischen * 0.10), $id]);
+  // Und der Betrag als Gage in den Termin, wie es der Knopf am Angebot tut —
+  // sonst stehen am selben Auftritt zwei Zahlen nebeneinander.
+  $summen = quote_totals(row('SELECT * FROM quotes WHERE id = ?', [$id]), quote_items($id));
+  q('UPDATE events SET fee = ? WHERE id = ?', [fmt_money($summen['total']), $eventId]);
 }
 
 /**

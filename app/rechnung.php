@@ -50,12 +50,18 @@ function invoice_items(int $invoiceId): array {
  * nicht je Posten. Wer je Posten rundet und dann addiert, kommt bei zehn
  * Positionen um ein paar Cent daneben, und eine Rechnung, die um einen Cent
  * abweicht, glaubt niemand.
+ *
+ * Solange die Posten noch die gespeicherte Nettosumme ergeben, gilt auch die
+ * gespeicherte Steuer. Sie ist beim Anlegen aus dem Endbetrag des Vertrags
+ * herausgerechnet, und nicht jeder Endbetrag kommt beim Wiederaufschlagen auf
+ * den Cent genau heraus.
  */
 function invoice_totals(array $rechnung, array $posten): array {
   $netto = 0;
   foreach ($posten as $p) $netto += (int) $p['amount_cents'];
-  $satz = (int) $rechnung['vat_percent'];
-  $steuer = (int) round($netto * $satz / 100);
+  $steuer = $netto === (int) $rechnung['net_cents']
+    ? (int) $rechnung['vat_cents']
+    : (int) round($netto * (int) $rechnung['vat_percent'] / 100);
   return ['net' => $netto, 'vat' => $steuer, 'total' => $netto + $steuer];
 }
 
@@ -65,6 +71,10 @@ function invoice_totals(array $rechnung, array $posten): array {
  * Alles, was schon feststeht, kommt von dort: Veranstalter, Termin, Gage. Und
  * die Steuerlage wird eingefroren — ändert die Band im nächsten Jahr ihren
  * Status, darf das nicht rückwirkend umschreiben, was verschickt wurde.
+ *
+ * Die Gage im Vertrag ist ein Endbetrag: Sie kommt einschließlich Steuer aus
+ * dem Angebot, und auch frei eingetragen ist sie das, was der Veranstalter
+ * zahlt. Die Steuer wird deshalb herausgerechnet und nicht aufgeschlagen.
  *
  * Gibt die Nummer der neuen Rechnung zurück, oder 0, wenn es schon eine gibt.
  */
@@ -76,14 +86,15 @@ function invoice_from_contract(int $contractId, int $wer): int {
 
   $klein = setting('tax_small_business', '0') === '1';
   $satz = $klein ? 0 : (int) setting('tax_vat_rate', '19');
-  $netto = (int) $v['fee_cents'];
-  $steuer = (int) round($netto * $satz / 100);
+  $brutto = (int) $v['fee_cents'];
+  $netto = (int) round($brutto * 100 / (100 + $satz));
+  $steuer = $brutto - $netto;
 
   q('INSERT INTO sales_invoices (event_id, contract_id, promoter_id, invoice_no, invoice_date,
                                  net_cents, vat_percent, vat_cents, total_cents, small_business, created_by)
      VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
     $v['event_id'], $contractId, $v['promoter_id'], invoice_next_no(), date('Y-m-d'),
-    $netto, $satz, $steuer, $netto + $steuer, $klein ? 1 : 0, $wer,
+    $netto, $satz, $steuer, $brutto, $klein ? 1 : 0, $wer,
   ]);
   $id = (int) $GLOBALS['db']->lastInsertId();
 
